@@ -1,0 +1,5 @@
+# Laporan & data asli berisi data karyawan: jangan pernah di-commit (repo publik)
+laporan/
+contoh-laporan/
+*.csv
+*.xlsx
