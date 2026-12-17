@@ -5,6 +5,11 @@
  *
  * Pasang di: Google Sheet > Extensions > Apps Script. Lihat README.md.
  */
+// ID Google Sheet: bagian URL di antara /d/ dan /edit
+// Contoh: https://docs.google.com/spreadsheets/d/<ID_DI_SINI>/edit
+// Boleh dikosongkan JIKA script dibuat dari menu Sheet (Ekstensi > Apps Script).
+const SPREADSHEET_ID = '';
+
 const RESPONSES_SHEET = 'Responses';
 const EMPLOYEES_SHEET = 'Employees';
 const ATTACH_FOLDER = 'Coaching Feedback Attachments';
@@ -72,14 +77,14 @@ function clean_(v) {
 }
 
 function getEmployees_() {
-  const sh = SpreadsheetApp.getActive().getSheetByName(EMPLOYEES_SHEET);
+  const sh = ss_().getSheetByName(EMPLOYEES_SHEET);
   if (!sh || sh.getLastRow() < 2) return [];
   return sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues()
     .map(r => String(r[0]).trim()).filter(Boolean);
 }
 
 function getSheet_(name, headers) {
-  const ss = SpreadsheetApp.getActive();
+  const ss = ss_();
   let sh = ss.getSheetByName(name);
   if (!sh) sh = ss.insertSheet(name);
   if (sh.getLastRow() === 0) {
@@ -95,6 +100,12 @@ function getFolder_() {
   return it.hasNext() ? it.next() : DriveApp.createFolder(ATTACH_FOLDER);
 }
 
+function ss_() {
+  const ss = SPREADSHEET_ID ? SpreadsheetApp.openById(SPREADSHEET_ID) : SpreadsheetApp.getActive();
+  if (!ss) throw new Error('Spreadsheet tidak ditemukan. Isi SPREADSHEET_ID di baris atas Code.gs.');
+  return ss;
+}
+
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
@@ -105,4 +116,5 @@ function setup() {
   getSheet_(RESPONSES_SHEET, HEADERS);
   getSheet_(EMPLOYEES_SHEET, ['Employee Name']); // isi nama mulai baris 2
   getFolder_();
+  Logger.log('Setup OK: tab Responses & Employees dibuat di "' + ss_().getName() + '"');
 }
