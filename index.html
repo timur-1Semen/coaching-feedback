@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create Coaching Feedback</title>
+<style>
+  :root { --red:#c8102e; --red-d:#a50d26; --border:#d9dde3; --text:#1f2937; --muted:#6b7280; --bg:#f3f4f6; --field:#fafbfc; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:var(--text); background:var(--bg); }
+  .card { max-width: 960px; margin: 24px auto; background:#fff; border:1px solid var(--border); border-radius:8px; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  header { padding:16px 20px; border-bottom:1px solid var(--border); font-size:16px; font-weight:600; }
+  form { padding: 8px 20px 0; }
+  .field { margin: 18px 0; }
+  label { display:block; font-size:13px; font-weight:700; margin-bottom:8px; }
+  .req { color:var(--red); }
+  input[type=text], select, textarea { width:100%; font:inherit; font-size:14px; color:var(--text); border:1px solid var(--border); border-radius:4px; padding:9px 11px; background:var(--field); }
+  input[type=text] { background:#fff; }
+  textarea { min-height:76px; resize:vertical; }
+  select { background:#f5f7fa; font-style:italic; }
+  select.chosen { font-style:normal; }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:#93a3b8; box-shadow:0 0 0 3px rgba(148,163,184,.25); }
+  ::placeholder { color:#a3aab5; }
+  .invalid { border-color:var(--red) !important; }
+  .err { color:var(--red); font-size:12px; margin-top:4px; display:none; }
+  .invalid + .err { display:block; }
+  .file-box { display:flex; border:1px solid var(--border); border-radius:4px; overflow:hidden; font-size:14px; }
+  .file-box button { border:0; border-right:1px solid var(--border); background:#f3f4f6; padding:9px 12px; cursor:pointer; font:inherit; }
+  .file-box span { padding:9px 12px; color:var(--text); }
+  .hint { font-size:12px; color:var(--muted); margin:6px 0 16px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { border:1px solid var(--border); padding:8px; text-align:left; }
+  th { font-weight:600; }
+  td.empty { text-align:center; color:var(--muted); }
+  td input { width:100%; padding:6px 8px; border:1px solid var(--border); border-radius:4px; font:inherit; font-size:13px; }
+  .rm { background:none; border:0; color:var(--red); cursor:pointer; font:inherit; }
+  footer { display:flex; justify-content:flex-end; gap:8px; padding:14px 20px; border-top:1px solid var(--border); margin-top:24px; }
+  .btn { border:0; border-radius:6px; padding:9px 14px; font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
+  .btn-cancel { background:#e5e7eb; color:#374151; }
+  .btn-save { background:var(--red); color:#fff; }
+  .btn-save:hover { background:var(--red-d); }
+  .btn:disabled { opacity:.6; cursor:wait; }
+  .banner { margin:16px 20px 0; padding:10px 12px; border-radius:6px; font-size:14px; display:none; }
+  .banner.ok { display:block; background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; }
+  .banner.bad { display:block; background:#fef2f2; border:1px solid #fecaca; color:#991b1b; }
+  .hp { position:absolute; left:-9999px; }
+  @media (max-width:600px){ .card{margin:0;border-radius:0;} th:nth-child(3),td:nth-child(3){display:none;} }
+</style>
+</head>
+<body>
+<div class="card">
+  <header>Create Coaching Feedback</header>
+  <div id="banner" class="banner" role="status"></div>
+  <form id="f" novalidate>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <div class="field"><label for="coach">Coach (your name) <span class="req">*</span></label>
+      <input type="text" id="coach" name="coach" placeholder="Enter your name" required><div class="err">Wajib diisi</div></div>
+
+    <div class="field"><label for="topic">Topic <span class="req">*</span></label>
+      <input type="text" id="topic" name="topic" placeholder="Enter topic" required><div class="err">Wajib diisi</div></div>
+
+    <div class="field"><label for="employee">Employee <span class="req">*</span></label>
+      <select id="employee" name="employee" required><option value="">Select Employee</option></select><div class="err">Pilih karyawan</div></div>
+
+    <div class="field"><label for="wentWell">What went well <span class="req">*</span></label>
+      <textarea id="wentWell" name="wentWell" placeholder="Describe what went well..." required></textarea><div class="err">Wajib diisi</div></div>
+
+    <div class="field"><label for="needsImprovement">What needs improvement <span class="req">*</span></label>
+      <textarea id="needsImprovement" name="needsImprovement" placeholder="Describe areas for improvement..." required></textarea><div class="err">Wajib diisi</div></div>
+
+    <div class="field"><label for="goal">Goal <span class="req">*</span></label>
+      <textarea id="goal" name="goal" placeholder="Enter goal..." required></textarea><div class="err">Wajib diisi</div></div>
+
+    <div class="field"><label for="reality">Reality <span class="req">*</span></label>
+      <textarea id="reality" name="reality" placeholder="Describe reality..." required></textarea><div class="err">Wajib diisi</div></div>
+
+    <div class="field"><label for="option">Option <span class="req">*</span></label>
+      <textarea id="option" name="option" placeholder="Enter options..." required></textarea><div class="err">Wajib diisi</div></div>
+
+    <div class="field"><label for="wayForward">Will/Way Forward <span class="req">*</span></label>
+      <textarea id="wayForward" name="wayForward" placeholder="Enter will/way forward..." required></textarea><div class="err">Wajib diisi</div></div>
+
+    <div class="field"><label>Attachments</label>
+      <input type="file" id="fileInput" multiple hidden>
+      <div class="file-box"><button type="button" id="pick">Choose Files</button><span id="fileLabel">No file chosen</span></div>
+      <div class="hint">You can select multiple files</div>
+      <table><thead><tr><th style="width:35%">File Name</th><th>Description</th><th style="width:12%">Size</th><th style="width:10%">Action</th></tr></thead>
+        <tbody id="files"><tr><td colspan="4" class="empty">No attachments</td></tr></tbody></table>
+    </div>
+  </form>
+  <footer>
+    <button type="button" class="btn btn-cancel" id="cancel">Cancel</button>
+    <button type="button" class="btn btn-save" id="save">Save</button>
+  </footer>
+</div>
+
+<script src="config.js"></script>
+<script>
+(() => {
+  const C = window.CF_CONFIG || {};
+  const $ = id => document.getElementById(id);
+  const form = $('f'), banner = $('banner'), sel = $('employee');
+  let files = []; // {file, description}
+
+  function showBanner(msg, ok) { banner.textContent = msg; banner.className = 'banner ' + (ok ? 'ok' : 'bad'); banner.scrollIntoView({behavior:'smooth', block:'center'}); }
+  const fmt = b => b < 1024 ? b + ' B' : b < 1024*1024 ? (b/1024).toFixed(1) + ' KB' : (b/1048576).toFixed(2) + ' MB';
+
+  // ---- Employees ----
+  function fillEmployees(list) {
+    [...new Set(list)].sort((a,b)=>a.localeCompare(b)).forEach(n => sel.add(new Option(n, n)));
+  }
+  sel.addEventListener('change', () => sel.classList.toggle('chosen', !!sel.value));
+  if (C.SCRIPT_URL) {
+    fetch(C.SCRIPT_URL).then(r => r.json())
+      .then(d => fillEmployees(d.employees && d.employees.length ? d.employees : (C.EMPLOYEES_FALLBACK || [])))
+      .catch(() => fillEmployees(C.EMPLOYEES_FALLBACK || []));
+  } else {
+    fillEmployees(C.EMPLOYEES_FALLBACK || []);
+    showBanner('Formulir belum terhubung ke Google Sheet: isi SCRIPT_URL di config.js.', false);
+  }
+
+  // ---- Attachments ----
+  $('pick').onclick = () => $('fileInput').click();
+  $('fileInput').onchange = e => {
+    for (const f of e.target.files) {
+      if (f.size > (C.MAX_FILE_MB||10)*1048576) { alert(f.name + ' melebihi ' + (C.MAX_FILE_MB||10) + ' MB'); continue; }
+      files.push({ file: f, description: '' });
+    }
+    e.target.value = '';
+    renderFiles();
+  };
+  function renderFiles() {
+    const tb = $('files'); tb.innerHTML = '';
+    $('fileLabel').textContent = files.length ? files.length + ' file(s) chosen' : 'No file chosen';
+    if (!files.length) { tb.innerHTML = '<tr><td colspan="4" class="empty">No attachments</td></tr>'; return; }
+    files.forEach((it, i) => {
+      const tr = document.createElement('tr');
+      const name = document.createElement('td'); name.textContent = it.file.name;
+      const desc = document.createElement('td'); const inp = document.createElement('input');
+      inp.placeholder = 'Optional description'; inp.value = it.description; inp.oninput = () => it.description = inp.value; desc.append(inp);
+      const size = document.createElement('td'); size.textContent = fmt(it.file.size);
+      const act = document.createElement('td'); const b = document.createElement('button');
+      b.type = 'button'; b.className = 'rm'; b.textContent = 'Remove'; b.onclick = () => { files.splice(i,1); renderFiles(); }; act.append(b);
+      tr.append(name, desc, size, act); tb.append(tr);
+    });
+  }
+  const toB64 = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(f); });
+
+  // ---- Validation ----
+  function validate() {
+    let first = null;
+    form.querySelectorAll('[required]').forEach(el => {
+      const bad = !el.value.trim();
+      el.classList.toggle('invalid', bad);
+      if (bad && !first) first = el;
+    });
+    if (first) first.focus();
+    return !first;
+  }
+  form.addEventListener('input', e => { if (e.target.classList.contains('invalid') && e.target.value.trim()) e.target.classList.remove('invalid'); });
+  sel.addEventListener('change', () => sel.value && sel.classList.remove('invalid'));
+
+  // ---- Submit ----
+  $('save').onclick = async () => {
+    banner.className = 'banner';
+    if (!validate()) return;
+    if (!C.SCRIPT_URL) return showBanner('SCRIPT_URL belum diisi di config.js, data tidak bisa dikirim.', false);
+    const total = files.reduce((s, x) => s + x.file.size, 0);
+    if (total > (C.MAX_TOTAL_MB||20)*1048576) return showBanner('Total lampiran melebihi ' + (C.MAX_TOTAL_MB||20) + ' MB.', false);
+
+    const btn = $('save'); btn.disabled = true; btn.textContent = 'Saving...';
+    try {
+      const payload = Object.fromEntries(new FormData(form).entries());
+      payload.attachments = await Promise.all(files.map(async x => ({
+        name: x.file.name, type: x.file.type, size: x.file.size, description: x.description.trim(), data: await toB64(x.file)
+      })));
+      // text/plain menghindari CORS preflight yang tidak didukung Apps Script
+      const r = await fetch(C.SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error || 'Gagal menyimpan');
+      const coach = $('coach').value;
+      form.reset(); files = []; renderFiles(); sel.classList.remove('chosen');
+      $('coach').value = coach; // pertahankan nama coach untuk entri berikutnya
+      showBanner('Tersimpan. ID: ' + (d.id || '-'), true);
+    } catch (err) {
+      showBanner('Gagal menyimpan: ' + err.message + '. Data Anda masih ada di formulir, silakan coba lagi.', false);
+    } finally { btn.disabled = false; btn.textContent = 'Save'; }
+  };
+
+  $('cancel').onclick = () => {
+    if (confirm('Kosongkan semua isian?')) { form.reset(); files = []; renderFiles(); form.querySelectorAll('.invalid').forEach(e=>e.classList.remove('invalid')); banner.className='banner'; }
+  };
+})();
+</script>
+</body>
+</html>
