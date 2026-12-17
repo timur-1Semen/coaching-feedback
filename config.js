@@ -4,7 +4,7 @@
 window.CF_CONFIG = {
   // 1) Tempel URL Web App Google Apps Script di sini (berakhiran /exec).
   //    Lihat README.md langkah 3.
-  SCRIPT_URL: "",
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwS2Erk0V8BqxvXABdnFsjPYhaCe6_oOKUWTocc5OiGRfiPkPVh0VnFPkrgXf_4Ll8xiQ/exec",
 
   // 2) Daftar karyawan cadangan. Dipakai hanya jika daftar dari tab
   //    "Employees" di Google Sheet tidak bisa dimuat.
