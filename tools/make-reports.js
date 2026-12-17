@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const {
   Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType,
-  ShadingType, BorderStyle, AlignmentType, HeadingLevel, Footer, PageNumber, ExternalHyperlink
+  ShadingType, BorderStyle, Tab, AlignmentType, HeadingLevel, Footer, PageNumber, ExternalHyperlink
 } = require('docx');
 
 // ---------- CSV parser (mendukung tanda kutip & baris baru di dalam sel) ----------
@@ -38,7 +38,10 @@ const b = { style: BorderStyle.SINGLE, size: 4, color: BORDER };
 const borders = { top: b, bottom: b, left: b, right: b };
 
 const txt = (s, o = {}) => new TextRun({ text: s, font: FONT, size: 21, ...o });
-const lines = (s, o = {}) => String(s || '-').split(/\r?\n/).map(l => new Paragraph({ spacing: { after: 60 }, children: [txt(l || ' ', o)] }));
+// Tab di dalam teks diubah menjadi tab Word asli
+const tabbed = (l, o) => new TextRun({ font: FONT, size: 21, ...o,
+  children: l.split('\t').flatMap((part, i) => i ? [new Tab(), part] : [part]) });
+const lines = (s, o = {}) => String(s || '-').split(/\r?\n/).map(l => new Paragraph({ spacing: { after: 60 }, children: [tabbed(l || ' ', o)] }));
 
 function cell(children, w, shade) {
   return new TableCell({
@@ -102,6 +105,12 @@ function sessionBlock(r, i) {
   ];
 }
 
+function period(rows) {
+  if (!rows.length) return '-';
+  const a = rows[0]['Timestamp'].split(' ')[0], z = rows[rows.length - 1]['Timestamp'].split(' ')[0];
+  return a === z ? a : `${a} s.d. ${z}`;
+}
+
 function buildDoc(name, rows, { sample } = {}) {
   const sumW = [600, 2400, CONTENT_W - 600 - 2400];
   const summary = new Table({
@@ -139,7 +148,7 @@ function buildDoc(name, rows, { sample } = {}) {
         ...(sample ? [new Paragraph({ spacing: { after: 200 }, shading: { type: ShadingType.CLEAR, color: 'auto', fill: 'FEF3C7' },
           children: [txt('CONTOH: isi dokumen ini adalah data rekaan untuk melihat format, bukan data asli.', { bold: true, color: '92400E' })] })] : []),
         kvTable([['Nama karyawan', name], ['Jumlah sesi', String(rows.length)],
-                 ['Periode', rows.length ? `${rows[0]['Timestamp'].split(' ')[0]} s.d. ${rows[rows.length - 1]['Timestamp'].split(' ')[0]}` : '-']]),
+                 ['Periode', period(rows)]]),
         h('Ringkasan sesi', HeadingLevel.HEADING_1),
         summary,
         h('Detail sesi', HeadingLevel.HEADING_1),
