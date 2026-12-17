@@ -14,6 +14,7 @@
   .field { margin: 18px 0; }
   label { display:block; font-size:13px; font-weight:700; margin-bottom:8px; }
   .req { color:var(--red); }
+  .help { font-size:12.5px; color:var(--muted); margin:-4px 0 8px; line-height:1.45; }
   input[type=text], select, textarea { width:100%; font:inherit; font-size:14px; color:var(--text); border:1px solid var(--border); border-radius:4px; padding:9px 11px; background:var(--field); }
   input[type=text] { background:#fff; }
   textarea { min-height:76px; resize:vertical; }
@@ -54,37 +55,43 @@
   <form id="f" novalidate>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-    <div class="field"><label for="coach">Coach (your name) <span class="req">*</span></label>
-      <input type="text" id="coach" name="coach" placeholder="Enter your name" required><div class="err">Wajib diisi</div></div>
 
     <div class="field"><label for="topic">Topic <span class="req">*</span></label>
-      <input type="text" id="topic" name="topic" placeholder="Enter topic" required><div class="err">Wajib diisi</div></div>
+      <div class="help" id="topic-help">Judul singkat topik sesi coaching ini.</div>
+      <input type="text" id="topic" aria-describedby="topic-help" name="topic" placeholder="Contoh: Penanganan komplain pelanggan" required><div class="err">Wajib diisi</div></div>
 
     <div class="field"><label for="employee">Employee <span class="req">*</span></label>
-      <select id="employee" name="employee" required><option value="">Select Employee</option></select><div class="err">Pilih karyawan</div></div>
+      <div class="help" id="employee-help">Pilih karyawan yang menerima coaching.</div>
+      <select id="employee" aria-describedby="employee-help" name="employee" required><option value="">Select Employee</option></select><div class="err">Pilih karyawan</div></div>
 
     <div class="field"><label for="wentWell">What went well <span class="req">*</span></label>
-      <textarea id="wentWell" name="wentWell" placeholder="Describe what went well..." required></textarea><div class="err">Wajib diisi</div></div>
+      <div class="help" id="wentWell-help">Hal positif yang sudah dilakukan dengan baik. Sebutkan perilaku atau hasil yang <b>spesifik</b>, dengan contoh nyata (kapan dan apa).</div>
+      <textarea id="wentWell" aria-describedby="wentWell-help" name="wentWell" placeholder="Contoh: Minggu lalu menyelesaikan 15 komplain tanpa eskalasi dan pelanggan memberi rating 5." required></textarea><div class="err">Wajib diisi</div></div>
 
     <div class="field"><label for="needsImprovement">What needs improvement <span class="req">*</span></label>
-      <textarea id="needsImprovement" name="needsImprovement" placeholder="Describe areas for improvement..." required></textarea><div class="err">Wajib diisi</div></div>
+      <div class="help" id="needsImprovement-help">Hal yang perlu diperbaiki. Fokus pada <b>perilaku atau hasil kerja</b>, bukan sifat pribadi, dan sertakan contoh kejadian.</div>
+      <textarea id="needsImprovement" aria-describedby="needsImprovement-help" name="needsImprovement" placeholder="Contoh: 3 dari 10 komplain dibalas lebih dari 24 jam." required></textarea><div class="err">Wajib diisi</div></div>
 
     <div class="field"><label for="goal">Goal <span class="req">*</span></label>
-      <textarea id="goal" name="goal" placeholder="Enter goal..." required></textarea><div class="err">Wajib diisi</div></div>
+      <div class="help" id="goal-help"><b>Apa yang ingin dicapai?</b> Target yang spesifik, terukur, dan ada batas waktunya. Pertanyaan bantu: &ldquo;Hasil apa yang ingin kamu capai, dan kapan?&rdquo;</div>
+      <textarea id="goal" aria-describedby="goal-help" name="goal" placeholder="Contoh: Semua komplain dibalas &lt; 2 jam paling lambat akhir Maret." required></textarea><div class="err">Wajib diisi</div></div>
 
     <div class="field"><label for="reality">Reality <span class="req">*</span></label>
-      <textarea id="reality" name="reality" placeholder="Describe reality..." required></textarea><div class="err">Wajib diisi</div></div>
+      <div class="help" id="reality-help"><b>Kondisi saat ini.</b> Fakta dan angka sekarang, apa yang sudah dicoba, dan apa hambatannya. Pertanyaan bantu: &ldquo;Apa yang terjadi sekarang? Apa yang menghambat?&rdquo;</div>
+      <textarea id="reality" aria-describedby="reality-help" name="reality" placeholder="Contoh: Rata-rata respons 6 jam; email komplain tercampur dengan email lain." required></textarea><div class="err">Wajib diisi</div></div>
 
     <div class="field"><label for="option">Option <span class="req">*</span></label>
-      <textarea id="option" name="option" placeholder="Enter options..." required></textarea><div class="err">Wajib diisi</div></div>
+      <div class="help" id="option-help"><b>Pilihan cara mencapai goal.</b> Tulis beberapa alternatif, sebaiknya ide dari karyawan sendiri. Pertanyaan bantu: &ldquo;Apa saja yang bisa dilakukan? Apa lagi?&rdquo;</div>
+      <textarea id="option" aria-describedby="option-help" name="option" placeholder="Contoh: 1) Buat filter email khusus komplain 2) Template balasan 3) Cek inbox tiap jam" required></textarea><div class="err">Wajib diisi</div></div>
 
     <div class="field"><label for="wayForward">Will/Way Forward <span class="req">*</span></label>
-      <textarea id="wayForward" name="wayForward" placeholder="Enter will/way forward..." required></textarea><div class="err">Wajib diisi</div></div>
+      <div class="help" id="wayForward-help"><b>Komitmen tindakan:</b> apa yang akan dilakukan, kapan, cara mengukur keberhasilan, dan dukungan yang dibutuhkan. Pertanyaan bantu: &ldquo;Apa langkah pertamamu, dan kapan?&rdquo;</div>
+      <textarea id="wayForward" aria-describedby="wayForward-help" name="wayForward" placeholder="Contoh: Mulai Senin pakai filter + template; review bersama coach tiap Jumat." required></textarea><div class="err">Wajib diisi</div></div>
 
     <div class="field"><label>Attachments</label>
       <input type="file" id="fileInput" multiple hidden>
       <div class="file-box"><button type="button" id="pick">Choose Files</button><span id="fileLabel">No file chosen</span></div>
-      <div class="hint">You can select multiple files</div>
+      <div class="hint">Opsional. Dokumen pendukung, misalnya laporan, foto, atau tangkapan layar. Bisa pilih beberapa file, maksimal 10 MB per file.</div>
       <table><thead><tr><th style="width:35%">File Name</th><th>Description</th><th style="width:12%">Size</th><th style="width:10%">Action</th></tr></thead>
         <tbody id="files"><tr><td colspan="4" class="empty">No attachments</td></tr></tbody></table>
     </div>
@@ -179,9 +186,7 @@
       const r = await fetch(C.SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
       const d = await r.json();
       if (!d.ok) throw new Error(d.error || 'Gagal menyimpan');
-      const coach = $('coach').value;
       form.reset(); files = []; renderFiles(); sel.classList.remove('chosen');
-      $('coach').value = coach; // pertahankan nama coach untuk entri berikutnya
       showBanner('Tersimpan. ID: ' + (d.id || '-'), true);
     } catch (err) {
       showBanner('Gagal menyimpan: ' + err.message + '. Data Anda masih ada di formulir, silakan coba lagi.', false);

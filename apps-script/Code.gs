@@ -15,11 +15,11 @@ const EMPLOYEES_SHEET = 'Employees';
 const ATTACH_FOLDER = 'Coaching Feedback Attachments';
 
 const HEADERS = [
-  'Submission ID', 'Timestamp', 'Coach', 'Topic', 'Employee',
+  'Submission ID', 'Timestamp', 'Topic', 'Employee',
   'What went well', 'What needs improvement', 'Goal', 'Reality',
   'Option', 'Will/Way Forward', 'Attachments'
 ];
-const REQUIRED = ['coach', 'topic', 'employee', 'wentWell', 'needsImprovement',
+const REQUIRED = ['topic', 'employee', 'wentWell', 'needsImprovement',
                   'goal', 'reality', 'option', 'wayForward'];
 
 function doGet() {
@@ -57,7 +57,7 @@ function doPost(e) {
 
     const sheet = getSheet_(RESPONSES_SHEET, HEADERS);
     sheet.appendRow([
-      id, now, clean_(data.coach), clean_(data.topic), clean_(data.employee),
+      id, now, clean_(data.topic), clean_(data.employee),
       clean_(data.wentWell), clean_(data.needsImprovement), clean_(data.goal),
       clean_(data.reality), clean_(data.option), clean_(data.wayForward),
       links.join('\n')
